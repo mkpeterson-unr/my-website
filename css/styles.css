@@ -300,3 +300,52 @@ a {
   gap: 16px;
   font-size: 0.9375rem;
 }
+
+/* ---------- Home page project list ---------- */
+.projects {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.project {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 18px;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--blue-600);
+  background: var(--blue-100);
+  color: var(--text);
+  text-decoration: none;
+}
+
+a.project:hover,
+a.project:focus-visible {
+  background: var(--blue-300);
+}
+
+.project--soon {
+  border-left-color: var(--border);
+  background: var(--white);
+  color: var(--text-muted);
+}
+
+.project__name {
+  font-family: var(--font-heading);
+  font-size: 1.125rem;
+}
+
+.project__desc {
+  font-size: 0.9375rem;
+}
+
+.project__cta {
+  margin-top: 4px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--blue-600);
+}
