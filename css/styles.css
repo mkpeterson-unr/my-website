@@ -1,0 +1,302 @@
+/* ---------- Tokens (from the Figma "Colors" block + wireframe frame) ---------- */
+:root {
+  --blue-600: #68a1c5;
+  --blue-300: #bee0f4;
+  --blue-100: #ecf8ff;
+  --yellow-200: #fff9c7;
+  --white: #ffffff;
+
+  --page-bg: #fffdeb;
+  --card-bg: var(--white);
+  --border: #d6d6d6;
+  --rule: #e0e0e0;
+  --heading: #737373;
+  --text: #2b2b2b;
+  --text-muted: #6b6b6b;
+  --slot-bg: #e0e0e0;
+
+  --font-heading: "Krona One", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --card-pad: 28px;
+  --gap: 14px;
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--page-bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--blue-600);
+}
+
+/* ---------- Page layout ---------- */
+.case-study {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 48px 16px 96px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.case-study__header h1 {
+  margin: 0 0 8px;
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  line-height: 1.2;
+  color: var(--text);
+}
+
+.case-study__header p {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+/* ---------- Section card (every wireframe stencil) ---------- */
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  padding: var(--card-pad);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+
+.card__title {
+  margin: 0;
+  padding-bottom: var(--gap);
+  border-bottom: 2px solid var(--rule);
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: 15px;
+  color: var(--heading);
+}
+
+.card__subhead {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.card p {
+  margin: 0;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--blue-600);
+}
+
+.lede {
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
+/* Placeholder copy — delete the class once real text is in */
+.todo {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* ---------- Image slots ---------- */
+.slot {
+  margin: 0;
+}
+
+.slot__frame {
+  width: 100%;
+  aspect-ratio: 400 / 96;
+  background: var(--slot-bg);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.slot__frame--checker {
+  background: url("../assets/images/image-placeholder.png") repeat;
+  background-size: 64px 64px;
+}
+
+.slot__frame--tall {
+  aspect-ratio: 222 / 160;
+}
+
+.slot__frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.slot__frame span {
+  padding: 4px 8px;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.slot figcaption {
+  margin-top: 8px;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+/* ---------- Colors (tokens stencil) ---------- */
+.swatches {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.swatch {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+.swatch__chip {
+  width: 46px;
+  height: 46px;
+  background: var(--chip);
+}
+
+.swatch__chip--outlined {
+  border: 0.25px solid #000;
+}
+
+.swatch code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+}
+
+/* ---------- Walkthrough (numbered steps) ---------- */
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  counter-reset: step;
+}
+
+.step {
+  display: grid;
+  grid-template-columns: 26px 1fr;
+  gap: 16px;
+  counter-increment: step;
+}
+
+.step::before {
+  content: counter(step);
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  background: var(--blue-600);
+  color: var(--white);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.step__body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.step__body h4 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+/* ---------- Pair (side-by-side comparison) ---------- */
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.pair .slot figcaption {
+  order: -1;
+  margin: 0 0 10px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.pair .slot {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 480px) {
+  .pair {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- List (proposal points) ---------- */
+.points {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.points li {
+  padding-top: 10px;
+  border-top: 2px solid #b8b8b8;
+}
+
+.points li + li {
+  margin-top: 8px;
+}
+
+.points h4 {
+  margin: 8px 0 4px;
+  font-size: 1rem;
+}
+
+/* ---------- Footer nav ---------- */
+.case-study__footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 0.9375rem;
+}
