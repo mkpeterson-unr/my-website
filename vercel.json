@@ -1,0 +1,6 @@
+{
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/analog", "destination": "/memo", "permanent": true }
+  ]
+}
