@@ -345,7 +345,55 @@ body.cs {
   color: var(--ink);
 }
 
-.cs-back { font-family: var(--sans); font-size: 16px; margin-top: -24px; }
+.cs-back { margin-top: -16px; }
+
+/* ---------- Back button ---------- */
+.cs-topnav {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 24px var(--gutter) 0;
+}
+
+.cs .cs-backbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border: 1.5px solid var(--hero);
+  border-radius: 999px;
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.2;
+  color: var(--hero);
+  text-decoration: none;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.cs .cs-backbtn:hover,
+.cs .cs-backbtn:focus-visible {
+  background: var(--hero);
+  color: var(--cloud);
+}
+
+.cs .cs-backbtn:focus-visible { outline: 3px solid var(--denim); outline-offset: 3px; }
+
+.cs .cs-backbtn--light {
+  border-color: rgba(255, 255, 255, 0.6);
+  color: var(--cloud);
+}
+
+.cs .cs-backbtn--light:hover,
+.cs .cs-backbtn--light:focus-visible {
+  background: var(--cloud);
+  border-color: var(--cloud);
+  color: var(--hero);
+}
 
 /* ---------- Smaller screens ---------- */
 @media (max-width: 900px) {
@@ -359,7 +407,8 @@ body.cs {
 @media (max-width: 640px) {
   .cs-section { padding-top: 64px; gap: 32px; }
   .cs-hero { min-height: 380px; align-items: flex-start; }
-  .cs-hero__inner { padding-top: 56px; }
+  .cs-hero__inner { padding-top: 96px; }
+  .cs-topnav { padding-top: 20px; }
   .cs-hero__mascot { right: -60px; bottom: -110px; }
   .cs-namecard { flex-direction: column; align-items: flex-start; gap: 16px; padding: 28px; }
   .cs-namecard__name { font-size: 44px; }
