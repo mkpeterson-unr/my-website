@@ -343,6 +343,7 @@ body:has(dialog[open]) { overflow: hidden; }
   font-size: clamp(32px, 3.2vw, 48px);
   line-height: 1;
 }
+.subhead--next { margin-top: 48px; }
 .facts { margin: 0; display: flex; flex-direction: column; gap: 14px; }
 .facts > div { padding-bottom: 12px; border-bottom: 1px solid #d6d6d6; }
 .facts dt {
