@@ -4,39 +4,93 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Marissa Peterson — Portfolio</title>
-  <meta name="description" content="Case studies by Marissa Peterson.">
+  <meta name="description" content="Graphic design portfolio and case studies by Marissa Peterson.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Krona+One&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Sarabun:wght@400;500;600&family=Seaweed+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/home.css">
 </head>
-<body>
-  <main class="case-study">
+<body id="top">
 
-    <header class="case-study__header">
-      <h1>Marissa Peterson</h1>
-      <p class="todo">[A one-line intro: what you design and what you care about]</p>
-    </header>
+  <header class="site-header">
+    <a class="logo" href="index.html" aria-label="Marissa's portfolio, home">
+      <span class="logo__script">marissa’s</span>
+      <span class="logo__word">PORTFOLIO</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html" aria-current="page">home</a>
+      <a href="#about">about me</a>
+      <a href="#work">my work</a>
+      <a href="#contact">contact</a>
+    </nav>
+  </header>
 
-    <section class="card" aria-labelledby="work">
-      <h2 class="card__title" id="work">Case Studies</h2>
-      <ul class="projects">
-        <li>
-          <a class="project" href="memo.html">
-            <span class="project__name">Memo</span>
-            <span class="project__desc">A mobile parental controls app that helps children rebuild memory retention and attention span.</span>
-            <span class="project__cta">Read case study →</span>
-          </a>
-        </li>
-        <li>
-          <div class="project project--soon">
-            <span class="project__name">Kakeibo</span>
-            <span class="project__desc">Case study coming soon.</span>
-          </div>
-        </li>
-      </ul>
+  <main>
+
+    <!-- About preview -->
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="offset-frame about__photo">
+        <div class="photo-slot">[ photo of you ]</div>
+      </div>
+      <div class="about__copy">
+        <p class="script">nice to meet you!</p>
+        <h1 class="display" id="about-title">HI, I'M MARISSA</h1>
+        <p class="lede">[A short intro: who you are, what kind of graphic design you love making — branding, posters, packaging, type — and what you care about. Two or three sentences.]</p>
+        <a class="btn" href="#contact">more about me <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- Work -->
+    <section class="work" id="work" aria-labelledby="work-title">
+      <p class="script">selected projects</p>
+      <h2 class="display display--lg" id="work-title">MY WORK</h2>
+
+      <article class="project">
+        <a class="offset-frame project__thumb" href="memo.html" tabindex="-1" aria-hidden="true">
+          <img src="assets/images/memo/memo-thumbnail.png" width="640" height="460" alt="">
+        </a>
+        <div class="project__copy">
+          <p class="eyebrow">Case study · Mobile</p>
+          <h3 class="display display--md">MEMO</h3>
+          <p class="lede">A parental controls app that helps children build better habits — and helps their future.</p>
+          <ul class="tags" aria-label="Project tags">
+            <li>Mobile</li>
+            <li>UX / UI</li>
+            <li>Parental controls</li>
+            <li>Attention span</li>
+          </ul>
+          <a class="btn" href="memo.html">view case study <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
     </section>
 
   </main>
+
+  <!-- Footer -->
+  <footer class="site-footer" id="contact">
+    <div class="footer__top">
+      <div class="footer__cta">
+        <p class="script script--soft">let's work together!</p>
+        <h2 class="display">SAY HELLO</h2>
+        <a class="footer__email" href="mailto:marissakpeterson@gmail.com">marissakpeterson@gmail.com</a>
+      </div>
+      <ul class="footer__links">
+        <li><a class="pill" href="https://www.linkedin.com/in/marissa-peterson-4514163b0" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">→</span></a></li>
+        <li><a class="pill" href="https://www.instagram.com/marissapeterson_/" target="_blank" rel="noopener">Instagram <span aria-hidden="true">→</span></a></li>
+      </ul>
+    </div>
+    <div class="footer__bottom">
+      <p>© 2026 marissa's portfolio</p>
+      <nav aria-label="Footer">
+        <a href="index.html">home</a>
+        <a href="#about">about me</a>
+        <a href="#work">my work</a>
+        <a href="#top">back to top <span aria-hidden="true">↑</span></a>
+      </nav>
+    </div>
+  </footer>
+
 </body>
 </html>
