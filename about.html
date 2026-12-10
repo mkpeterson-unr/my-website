@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About — Marissa Peterson</title>
+  <meta name="description" content="About Marissa Peterson, graphic designer.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Sarabun:wght@400;500;600&family=Seaweed+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/home.css">
+</head>
+<body id="top">
+
+  <header class="site-header">
+    <a class="logo" href="index.html" aria-label="Marissa's portfolio, home">
+      <span class="logo__script">marissa’s</span>
+      <span class="logo__word">PORTFOLIO</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">home</a>
+      <a href="about.html" aria-current="page">about me</a>
+      <a href="index.html#work">my work</a>
+      <a href="#contact">contact</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- Intro -->
+    <section class="about about--flip" aria-labelledby="about-title">
+      <div class="about__copy">
+        <p class="script">about me</p>
+        <h1 class="display" id="about-title">MORE ABOUT ME</h1>
+        <!-- Replace the bracketed text with your own words. Add or remove <p> tags as you like. -->
+        <p class="lede">[Where you’re from, and how you first got into graphic design.]</p>
+        <p class="lede">[What you’re studying, and what you want to do after you graduate.]</p>
+        <p class="lede">[What you love outside of design: hobbies, favourite places, pets, anything that makes you you.]</p>
+      </div>
+      <div class="offset-frame about__photo">
+        <!-- To add your photo: put it in assets/images/about/ and replace this div with
+             <img class="photo" src="assets/images/about/portrait.jpg" alt="Describe the photo"> -->
+        <div class="photo-slot">[ portrait photo ]</div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- Snapshots -->
+    <section class="snapshots" aria-labelledby="snap-title">
+      <p class="script">a few snapshots</p>
+      <h2 class="display display--lg" id="snap-title">OUTSIDE THE STUDIO</h2>
+      <!-- For each photo, replace the div with
+           <img class="photo" src="assets/images/about/photo-1.jpg" alt="Describe the photo"> -->
+      <ul class="snapshots__grid">
+        <li><figure><div class="photo-slot">[ photo ]</div><figcaption>[ caption ]</figcaption></figure></li>
+        <li><figure><div class="photo-slot">[ photo ]</div><figcaption>[ caption ]</figcaption></figure></li>
+        <li><figure><div class="photo-slot">[ photo ]</div><figcaption>[ caption ]</figcaption></figure></li>
+      </ul>
+    </section>
+
+    <hr class="divider">
+
+    <!-- Tools + facts -->
+    <section class="facts-row" aria-label="Tools and quick facts">
+      <div>
+        <h2 class="subhead">TOOLS I USE</h2>
+        <ul class="tags">
+          <li>Adobe Illustrator</li>
+          <li>Adobe Photoshop</li>
+          <li>Adobe InDesign</li>
+          <li>Figma</li>
+          <li>Hand sketching</li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="subhead">QUICK FACTS</h2>
+        <dl class="facts">
+          <div><dt>Studying</dt><dd>BFA in Graphic Design, class of 2026</dd></div>
+          <div><dt>Favourite typeface</dt><dd>[ your pick ]</dd></div>
+          <div><dt>Currently</dt><dd>[ what you’re working on or into right now ]</dd></div>
+          <div><dt>Off the clock</dt><dd>[ a hobby or two ]</dd></div>
+        </dl>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="footer__top">
+      <div class="footer__cta">
+        <p class="script script--soft">let's work together!</p>
+        <h2 class="display">SAY HELLO</h2>
+        <a class="footer__email" href="mailto:marissakpeterson@gmail.com">marissakpeterson@gmail.com</a>
+      </div>
+      <ul class="footer__links">
+        <li><a class="pill" href="https://www.linkedin.com/in/marissa-peterson-4514163b0" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">→</span></a></li>
+        <li><a class="pill" href="https://www.instagram.com/marissapeterson_/" target="_blank" rel="noopener">Instagram <span aria-hidden="true">→</span></a></li>
+      </ul>
+    </div>
+    <div class="footer__bottom">
+      <p>© 2026 marissa's portfolio</p>
+      <nav aria-label="Footer">
+        <a href="index.html">home</a>
+        <a href="about.html">about me</a>
+        <a href="index.html#work">my work</a>
+        <a href="#top">back to top <span aria-hidden="true">↑</span></a>
+      </nav>
+    </div>
+  </footer>
+
+</body>
+</html>
