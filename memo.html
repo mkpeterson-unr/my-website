@@ -7,15 +7,28 @@
   <meta name="description" content="Memo is a mobile parental controls app that helps children rebuild memory retention and attention span.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,700&family=Source+Serif+4:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,700&family=League+Gothic&family=Sarabun:wght@400;500;600&family=Seaweed+Script&family=Source+Serif+4:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/case-study.css">
 </head>
 <body class="cs">
 
-  <header class="cs-hero">
-    <nav class="cs-topnav" aria-label="Back">
-      <a class="cs-backbtn cs-backbtn--light" href="index.html"><span aria-hidden="true">←</span> All case studies</a>
-    </nav>
+  <!-- Site top bar: stays pinned to the top while scrolling -->
+  <header class="cs-sitebar">
+    <div class="cs-sitebar__inner">
+      <a class="cs-sitebar__logo" href="index.html" aria-label="Marissa's portfolio, home">
+        <span class="cs-sitebar__script">marissa’s</span>
+        <span class="cs-sitebar__word">PORTFOLIO</span>
+      </a>
+      <nav class="cs-sitebar__nav" aria-label="Main">
+        <a href="index.html">home</a>
+        <a href="about.html">about me</a>
+        <a href="work.html" aria-current="page">my work</a>
+        <a href="index.html#contact">contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="cs-hero">
     <div class="cs-hero__inner">
       <div class="cs-hero__copy">
         <p class="cs-hero__eyebrow">Case Study - Mobile</p>
@@ -24,7 +37,7 @@
       </div>
     </div>
     <img class="cs-hero__mascot" src="assets/images/memo/star-mascot.svg" alt="" width="396" height="412">
-  </header>
+  </div>
 
   <main>
 
@@ -205,7 +218,7 @@
         <p>I created the concept of Memo for a class project. I think it would be interesting to further develop the concept since the problems that it covers are real issues that are impacting newer generations.</p>
       </div>
       <p class="cs-thanks">Thank you</p>
-      <p class="cs-back"><a class="cs-backbtn" href="index.html"><span aria-hidden="true">←</span> All case studies</a></p>
+      <p class="cs-back"><a class="cs-backbtn" href="work.html"><span aria-hidden="true">←</span> All work</a></p>
     </section>
 
   </main>

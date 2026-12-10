@@ -347,6 +347,74 @@ body.cs {
 
 .cs-back { margin-top: -16px; }
 
+/* ---------- Site top bar (matches the other pages, pinned while scrolling) ---------- */
+.cs-sitebar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: #ffffff;
+  border-bottom: 2px solid #000000;
+  color: #000000;
+  font-family: "Sarabun", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.cs-sitebar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  max-width: calc(1040px + 2 * clamp(20px, 5.3vw, 80px));
+  margin: 0 auto;
+  padding: 10px clamp(20px, 5.3vw, 80px) 12px clamp(16px, 1.74vw, 26.4px);
+}
+.cs-sitebar a { color: inherit; }
+.cs-sitebar a:focus-visible { outline: 3px solid #2f6fa8; outline-offset: 4px; }
+.cs-sitebar__logo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-decoration: none;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.cs-sitebar__script {
+  font-family: "Seaweed Script", cursive;
+  font-size: clamp(18px, 2.52vw, 38.4px);
+  margin-left: 0.55em;
+  margin-bottom: -0.28em;
+  position: relative;
+  z-index: 1;
+}
+.cs-sitebar__word {
+  font-family: "League Gothic", "Oswald", Impact, sans-serif;
+  font-size: clamp(28.8px, 3.81vw, 57.6px);
+  line-height: 0.95;
+}
+.cs-sitebar__nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.25em clamp(16px, 3.7vw, 56px);
+  font-size: clamp(16px, 1.46vw, 22px);
+}
+.cs-sitebar__nav a { text-decoration: none; }
+.cs-sitebar__nav a:hover { color: #2f6fa8; }
+.cs-sitebar__nav a[aria-current="page"] {
+  color: #2f6fa8;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 2px;
+}
+html { scroll-padding-top: 110px; }
+@media (max-width: 760px) {
+  .cs-sitebar__inner { gap: 12px; padding-left: clamp(20px, 5.3vw, 80px); }
+  .cs-sitebar__script { font-size: 16px; }
+  .cs-sitebar__word { font-size: 26px; }
+  .cs-sitebar__nav { font-size: 15px; gap: 0.25em 14px; }
+}
+@media (max-width: 420px) {
+  .cs-sitebar__inner { flex-direction: column; align-items: flex-start; gap: 6px; }
+}
+
 /* ---------- Back button ---------- */
 .cs-topnav {
   position: absolute;
