@@ -262,6 +262,54 @@ main, .site-header, .footer__top, .footer__bottom {
 }
 .gallery__meta { font-size: 14px; color: var(--muted); }
 
+/* ---------- Home: horizontal project scroller ---------- */
+.heading-link { text-decoration: none; display: inline-flex; align-items: baseline; gap: 0.18em; }
+.heading-link__arrow { font-size: 0.6em; transition: transform .2s; }
+.heading-link:hover { color: var(--accent); }
+.heading-link:hover .heading-link__arrow { transform: translateX(6px); }
+
+.carousel__track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 2 * 28px) / 3);
+  column-gap: 28px;
+  margin: 0;
+  padding: 6px 12px 14px 6px;
+  margin-left: -6px;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-left: 6px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ink) transparent;
+}
+.carousel__track > li { scroll-snap-align: start; }
+.carousel__bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-top: 20px;
+}
+.carousel__arrows { display: flex; gap: 10px; }
+.carousel__arrow {
+  width: 48px;
+  height: 48px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--paper);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color .15s, color .15s;
+}
+.carousel__arrow:hover:not(:disabled) { background: var(--ink); color: var(--paper); }
+.carousel__arrow:disabled { opacity: .3; cursor: default; }
+.carousel__arrow:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+/* ---------- Work page ---------- */
+.work--page { padding-top: clamp(40px, 5vw, 72px); }
+
 /* ---------- Project viewer (dialog) ---------- */
 .viewer {
   width: min(1100px, calc(100vw - 32px));
@@ -426,6 +474,7 @@ body:has(dialog[open]) { overflow: hidden; }
 
 @media (max-width: 1000px) and (min-width: 761px) {
   .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .carousel__track { grid-auto-columns: calc((100% - 28px) / 2.2); }
 }
 
 /* ---------- Small screens ---------- */
@@ -436,6 +485,7 @@ body:has(dialog[open]) { overflow: hidden; }
   .snapshots__grid { grid-template-columns: 1fr; }
   .about--flip .about__photo { order: -1; }
   .gallery { grid-template-columns: 1fr; }
+  .carousel__track { grid-auto-columns: 80%; column-gap: 16px; }
   .about__photo { max-width: 280px; }
   .footer__top { flex-direction: column; align-items: flex-start; }
 }
