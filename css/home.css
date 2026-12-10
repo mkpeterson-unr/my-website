@@ -130,8 +130,8 @@ main, .site-header, .footer__top, .footer__bottom {
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
-  gap: 0.25em clamp(16px, 4.48vw, 105.6px);
-  font-size: clamp(16px, 2.12vw, 32px);
+  gap: 0.25em clamp(16px, 3.7vw, 56px);
+  font-size: clamp(16px, 1.46vw, 22px);
 }
 .site-nav a { text-decoration: none; }
 .site-nav a:hover { color: var(--accent); }
