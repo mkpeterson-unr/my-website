@@ -101,7 +101,9 @@ main, .site-header, .footer__top, .footer__bottom {
   justify-content: space-between;
   gap: 24px;
   padding-top: 16px;
-  padding-left: clamp(16px, 1.74vw, 26.4px);
+  padding-left: clamp(16px, 2.65vw, 40px);
+  padding-right: clamp(20px, 2.65vw, 40px);
+  max-width: none;              /* logo hugs the left edge, menu the right */
 }
 
 .logo {
@@ -189,6 +191,7 @@ main, .site-header, .footer__top, .footer__bottom {
   border-top: 2px solid var(--ink);
   margin: 0;
 }
+.divider--top { margin-top: 24px; }
 
 /* ---------- Work ---------- */
 .work {

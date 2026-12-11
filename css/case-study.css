@@ -362,9 +362,9 @@ body.cs {
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  max-width: calc(1040px + 2 * clamp(20px, 5.3vw, 80px));
-  margin: 0 auto;
-  padding: 10px clamp(20px, 5.3vw, 80px) 12px clamp(16px, 1.74vw, 26.4px);
+  max-width: none;
+  margin: 0;
+  padding: 10px clamp(20px, 2.65vw, 40px) 24px clamp(16px, 2.65vw, 40px);
 }
 .cs-sitebar a { color: inherit; }
 .cs-sitebar a:focus-visible { outline: 3px solid #2f6fa8; outline-offset: 4px; }
