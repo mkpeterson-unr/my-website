@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trackstar — Website Case Study · Marissa Peterson</title>
+  <meta name="description" content="Trackstar is a budgeting website that tracks goals, tracks spending, and manages accounts, all in one place.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,700&family=League+Gothic&family=Sarabun:wght@400;500;600&family=Seaweed+Script&family=Source+Serif+4:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/case-study.css">
+</head>
+<body class="cs cs--trackstar">
+
+  <!-- Site top bar: stays pinned to the top while scrolling -->
+  <header class="cs-sitebar">
+    <div class="cs-sitebar__inner">
+      <a class="cs-sitebar__logo" href="index.html" aria-label="Marissa's portfolio, home">
+        <span class="cs-sitebar__script">marissa’s</span>
+        <span class="cs-sitebar__word">PORTFOLIO</span>
+      </a>
+      <nav class="cs-sitebar__nav" aria-label="Main">
+        <a href="index.html">home</a>
+        <a href="about.html">about me</a>
+        <a href="work.html" aria-current="page">my work</a>
+        <a href="index.html#contact">contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="cs-hero">
+    <nav class="cs-topnav" aria-label="Back">
+      <a class="cs-backbtn" href="work.html"><span aria-hidden="true">←</span> All work</a>
+    </nav>
+    <div class="cs-hero__inner">
+      <div class="cs-hero__copy">
+        <p class="cs-hero__eyebrow">Case Study - Website</p>
+        <h1 class="cs-hero__title">Trackstar</h1>
+        <p class="cs-hero__tagline">Track goals, track spending, and manage accounts — all in one place.</p>
+      </div>
+    </div>
+  </div>
+
+  <main>
+
+    <!-- Intro -->
+    <section class="cs-section cs-section--intro">
+      <h2 class="cs-h3">Trackstar — Website Case Study</h2>
+      <p>Everyone got the same brief for Kakeibo, a budgeting tool. Trackstar is my answer: it is able to track goals, track spending, and manage accounts all in one place.</p>
+      <ul class="cs-chips" aria-label="Project tags">
+        <li>Website</li>
+        <li>Budgeting</li>
+        <li>Saving goals</li>
+      </ul>
+    </section>
+
+    <!-- The Goal -->
+    <section class="cs-section" aria-labelledby="goal">
+      <h2 class="cs-title" id="goal">The Goal</h2>
+      <div class="cs-block">
+        <h3 class="cs-h3">The user, the goal, and what makes it hard</h3>
+        <p><strong>The user:</strong> A college student who has never saved before, wanting to be more financially conscious.</p>
+        <p><strong>The goal:</strong> The user wants to save for a trip and keep track of spending all in one place.</p>
+        <p><strong>What makes it hard:</strong> The user has an unsteady income and works part-time with an irregular schedule.</p>
+      </div>
+      <aside class="cs-callout">
+        <p class="cs-callout__label">The proposal</p>
+        <p class="cs-callout__text">A system that tracks goals, tracks spending, and manages accounts — all in one place.</p>
+      </aside>
+      <p><strong>What it does that the others do not:</strong> Leaves out the confusing elements of money management, easy to find information, all in one place.</p>
+    </section>
+
+    <!-- Research -->
+    <section class="cs-section" aria-labelledby="research">
+      <h2 class="cs-title" id="research">Research</h2>
+      <div class="cs-block">
+        <h3 class="cs-h3">The teardown</h3>
+        <p>After studying systems like Rocket Money, Copilot, Monarch, and more, I came to the following findings:</p>
+        <div class="cs-cards cs-cards--two">
+          <article class="cs-card">
+            <h4>Finding 1</h4>
+            <p>These systems contain a lot of information that does not relate to my user. This information clutters the screens and goes unused, leaving the viewer overwhelmed.</p>
+          </article>
+          <article class="cs-card cs-card--star">
+            <h4>Finding 2</h4>
+            <p>Most of these systems build budgets around a fixed monthly income. My user works part-time with an unsteady income, so Trackstar breaks the goal into a small weekly amount the user can adjust, instead of a strict monthly budget.</p>
+          </article>
+        </div>
+      </div>
+      <div class="cs-block">
+        <h3 class="cs-h3">The map and the shell</h3>
+        <figure class="cs-figure">
+          <img class="cs-frame" src="assets/images/trackstar/site-map.png" width="1720" height="840" loading="lazy"
+               alt="Site map: Trackstar branches to seven nav items. Accounts leads to Transfer Money and Add / Manage Accounts; Your Goals leads to Transfer Funds and Add / Edit Goal. Designed screens are marked in mint, upcoming ones in lavender.">
+        </figure>
+        <ul class="cs-shots cs-shots--three">
+          <li><figure><img class="cs-frame" src="assets/images/trackstar/wireframe-dashboard.png" width="1440" height="1511" loading="lazy" alt="Grayscale wireframe of the dashboard: this month's chart, upcoming bills, your spending, your goal, accounts and transactions."><figcaption>Wireframe — Dashboard</figcaption></figure></li>
+          <li><figure><img class="cs-frame" src="assets/images/trackstar/wireframe-accounts.png" width="1440" height="1024" loading="lazy" alt="Grayscale wireframe of Your Accounts: checking and savings balances with account transactions."><figcaption>Wireframe — Accounts</figcaption></figure></li>
+          <li><figure><img class="cs-frame" src="assets/images/trackstar/wireframe-goal.png" width="1440" height="1282" loading="lazy" alt="Grayscale wireframe of the goal screen."><figcaption>Wireframe — Goal</figcaption></figure></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- The Details -->
+    <section class="cs-section" aria-labelledby="details">
+      <h2 class="cs-title" id="details">The Details</h2>
+      <div class="cs-block">
+        <h3 class="cs-h3">Colors</h3>
+        <ul class="cs-swatches">
+          <li><span class="cs-swatch" style="--chip:#8851A3"></span><strong>Plum</strong><code>#8851A3</code></li>
+          <li><span class="cs-swatch" style="--chip:#8D82B1"></span><strong>Iris</strong><code>#8D82B1</code></li>
+          <li><span class="cs-swatch" style="--chip:#98E2CC"></span><strong>Mint</strong><code>#98E2CC</code></li>
+          <li><span class="cs-swatch" style="--chip:#F2EEF4"></span><strong>Lavender</strong><code>#F2EEF4</code></li>
+          <li><span class="cs-swatch" style="--chip:#FFFFFF"></span><strong>Cloud</strong><code>#FFFFFF</code></li>
+        </ul>
+        <ul class="cs-bullets">
+          <li>Plum marks every dollar amount, so money is always the first thing the user sees. Mint and iris tell this month apart from last month in the charts, and lavender keeps the background soft behind white cards.</li>
+        </ul>
+      </div>
+      <div class="cs-block">
+        <h3 class="cs-h3">The library</h3>
+        <p>The library provided cards, calendars, buttons, and icons. Due to the unfamiliarity with the system, I only used a few of these elements when designing.</p>
+        <p><strong>What it had no answer for:</strong> Most of what a finance app needs. It had no color tokens, charts, transaction rows or tables, select fields, or a week-view calendar. A majority of the elements on screen were custom built. Most of what I did use from the library was type.</p>
+        <figure class="cs-figure">
+          <img class="cs-frame" src="assets/images/trackstar/library-components.png" width="1720" height="720" loading="lazy"
+               alt="The library components used: Button, Text Content Heading, Text Small, Text Strong, Text Price, and Arrows.">
+        </figure>
+      </div>
+    </section>
+
+    <!-- Results -->
+    <section class="cs-section" aria-labelledby="results">
+      <h2 class="cs-title" id="results">Results</h2>
+      <div class="cs-block">
+        <h3 class="cs-h3">One moment, four screens</h3>
+        <p>Dashboard, accounts, goal, the move — in the order the user meets them.</p>
+        <ul class="cs-shots">
+          <li><figure><img class="cs-frame" src="assets/images/trackstar/dashboard.png" width="1440" height="1323" loading="lazy" alt="Trackstar dashboard: this month's spending chart, upcoming bills, your spending, your goal, account balances and recent transactions."><figcaption>Dashboard — spending, bills due this week, goal progress and accounts at a glance</figcaption></figure></li>
+          <li><figure><img class="cs-frame" src="assets/images/trackstar/accounts.png" width="1440" height="1024" loading="lazy" alt="Your Accounts: checking $1,058.09 and savings $5,125.21, each with its account transactions."><figcaption>Accounts — checking and savings balances with their transactions side by side</figcaption></figure></li>
+          <li><figure><img class="cs-frame" src="assets/images/trackstar/goal.png" width="1440" height="1187" loading="lazy" alt="Your Goal: $100.00 of $1,500.00 saved for Spring Break 2027, with a progress chart, contributions and a $67.00 per week suggestion."><figcaption>Goal — $100 of $1,500 saved for Spring Break 2027, with a weekly suggestion</figcaption></figure></li>
+          <li><figure><img class="cs-frame" src="assets/images/trackstar/the-move.png" width="1440" height="1024" loading="lazy" alt="Transfer Funds Now: a form to transfer funds to a goal and a form to schedule a transfer."><figcaption>The move — transfer funds to a goal now, or schedule a transfer</figcaption></figure></li>
+        </ul>
+        <div class="cs-reasoning">
+          <h4 class="cs-h4">Reasoning</h4>
+          <ul class="cs-bullets">
+            <li>The dashboard opens with this month's spending compared to last month, along with a weekly spending breakdown. How much the user is spending is the first thing they want to know.</li>
+            <li>The Goal screen turns $1,500 into a suggested $67 a week. A small weekly amount is easier to manage on an unsteady income than one large target.</li>
+            <li>All four screens share the same nav, top bar and white cards on lavender, so the user always knows where they are. The simple interface leaves out the confusing, crowding information.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- The Fifth Screen -->
+    <section class="cs-section" aria-labelledby="fifth">
+      <h2 class="cs-title" id="fifth">The Fifth Screen</h2>
+      <div class="cs-block">
+        <h3 class="cs-h3">One screen, two briefs</h3>
+        <p>I asked Claude to build a fifth screen, Upcoming, using my four screens as the reference. I ran it twice: once with a short prompt, and once with a full brief that named my user, the goal, the order of the task, and rules to use only my components and variables.</p>
+        <ul class="cs-shots">
+          <li><figure><img class="cs-frame" src="assets/images/trackstar/fifth-short-prompt.png" width="1448" height="1253" loading="lazy" alt="Upcoming screen from the short prompt: bills due this week, a green callout box, a week calendar, November by category and all upcoming bills."><figcaption>Short prompt — a green box and two colors for big numbers, borrowed from a failed draft</figcaption></figure></li>
+          <li><figure><img class="cs-frame" src="assets/images/trackstar/fifth-full-brief.png" width="1448" height="1347" loading="lazy" alt="Upcoming screen from the full brief: due this week $73.98, past due $63.40, what's due this week, and a week calendar."><figcaption>Full brief — due this week, past due, what's due, and a week calendar, in that order</figcaption></figure></li>
+        </ul>
+        <div class="cs-reasoning">
+          <h4 class="cs-h4">What it showed me</h4>
+          <ul class="cs-bullets">
+            <li>Without a brief, Claude filled the gaps itself: it pulled a green color from a failed draft and used two different colors for the large money numbers.</li>
+            <li>With the brief, it followed the task step by step and held back from colors that weren't in my library. Its annotations named what my system was missing: colors, a calendar style, rows and tables.</li>
+            <li>Most of what went wrong traced back to my own file. The gaps it flagged belong in my library, not in the prompt.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- The Prototype -->
+    <section class="cs-section" aria-labelledby="prototype">
+      <h2 class="cs-title" id="prototype">The Prototype</h2>
+      <div class="cs-block">
+        <h3 class="cs-h3">What made it into working HTML</h3>
+        <p>Claude turned my screens into a clickable HTML prototype. The user can move between the dashboard, accounts, goal, the move, and the new Upcoming screen.</p>
+        <div class="cs-cards cs-cards--two">
+          <article class="cs-card cs-card--star">
+            <h4>What works</h4>
+            <p>All five screens are linked from the nav and from the dashboard cards. Transfer Money and Transfer Funds Now open the move, and its dropdowns include the $67.00 weekly suggestion.</p>
+          </article>
+          <article class="cs-card">
+            <h4>What broke</h4>
+            <p>Transactions, Subscriptions and Spending Breakdown, plus buttons like Add Account and Edit Goal, only show a "not part of this prototype yet" message. The transfer forms have no submit button, so a move can't actually be completed.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Looking Back -->
+    <section class="cs-section cs-section--last" aria-labelledby="looking-back">
+      <h2 class="cs-title" id="looking-back">Looking Back</h2>
+      <div class="cs-block">
+        <h3 class="cs-h3">How it reflects the proposal</h3>
+        <ul class="cs-bullets">
+          <li><strong>Tracks goals:</strong> The goal screen shows savings progress and gives a contribution suggestion to stay on track.</li>
+          <li><strong>Tracks spending:</strong> The dashboard compares this month to last month and breaks down weekly spending.</li>
+          <li><strong>Manages accounts:</strong> The accounts screen shows each balance and its transactions, with transfers one click away.</li>
+          <li><strong>All in one place:</strong> The dashboard brings spending, bills, goals, and account information all on one screen.</li>
+        </ul>
+      </div>
+      <div class="cs-block">
+        <h3 class="cs-h3">The hard parts, and what I would change</h3>
+        <div class="cs-cards">
+          <article class="cs-card">
+            <h4>How can a goal feel doable to someone who has never saved?</h4>
+            <p>A large goal can feel impossible for someone who has never saved before. I broke it down with a progress bar and a weekly contribution suggestion so it feels possible. Next time I would test whether the user is more motivated by seeing a percentage or a dollar amount.</p>
+          </article>
+          <article class="cs-card cs-card--star">
+            <h4>How do you design with a library you don't know?</h4>
+            <p>This was one of my very first projects using Figma, and I was still learning the tools. I only used a few library components and built most things custom, which led to inconsistencies. Next time I would learn the library first and turn my custom pieces into components.</p>
+          </article>
+          <article class="cs-card">
+            <h4>How do you design for an unsteady income?</h4>
+            <p>Most budgeting apps assume a steady paycheck, but my user's income changes week to week. I used a small weekly suggestion instead of a strict monthly budget. There are options to transfer smaller amounts, and these can be scheduled or done on demand.</p>
+          </article>
+        </div>
+      </div>
+      <div class="cs-block">
+        <h3 class="cs-h3">Conclusion</h3>
+        <p>Trackstar hasn't been tested with real users yet, so the next step is measuring whether it actually helps. I would track whether the user keeps up with the weekly contribution and reaches their goal by the projected date, how quickly they can find what they've spent this week, and which dashboard cards they actually use. Afterward, I would build out the screens the prototype doesn't cover yet, like Transactions, Subscriptions and Spending Breakdown, and turn my custom pieces into library components so the design stays consistent.</p>
+      </div>
+      <p class="cs-thanks">Thank you</p>
+      <p class="cs-back"><a class="cs-backbtn" href="work.html"><span aria-hidden="true">←</span> All work</a></p>
+    </section>
+
+  </main>
+</body>
+</html>

@@ -481,3 +481,51 @@ html { scroll-padding-top: 110px; }
   .cs-namecard { flex-direction: column; align-items: flex-start; gap: 16px; padding: 28px; }
   .cs-namecard__name { font-size: 44px; }
 }
+
+/* ---------- Trackstar theme (trackstar.html) — matches "Kakeibo — Case Study" frame in Figma ---------- */
+body.cs--trackstar {
+  --denim: #8d82b1;   /* Iris */
+  --sky: #8d82b1;
+  --fog: #f2eef4;     /* Lavender */
+  --star: #e6f4f0;    /* light Mint */
+  --hero: #8851a3;    /* Plum */
+}
+
+.cs--trackstar .cs-hero { background: var(--fog); color: var(--ink); }
+.cs--trackstar .cs-hero__eyebrow { color: var(--hero); }
+.cs--trackstar .cs-hero__title { color: var(--ink); }
+
+.cs-cards--two { grid-template-columns: repeat(2, 1fr); }
+
+/* Wide desktop screens, two to a row */
+.cs-shots {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px 20px;
+}
+.cs-shots--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cs-shots figure { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.cs-shots .cs-frame {
+  aspect-ratio: 420 / 299;
+  object-fit: cover;
+  object-position: top;
+  background: var(--fog);
+}
+.cs-shots--three .cs-frame { aspect-ratio: 4 / 3; background: #ffffff; }
+.cs-shots figcaption,
+.cs-figure figcaption {
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--muted);
+  text-align: center;
+}
+.cs-figure { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+
+@media (max-width: 640px) {
+  .cs-shots, .cs-shots--three, .cs-cards--two { grid-template-columns: 1fr; }
+}
