@@ -475,8 +475,6 @@ body:has(dialog[open]) { overflow: hidden; }
   justify-content: center;
   aspect-ratio: 1;
   max-height: 50vh;
-  background: var(--slot);
-  border: 2px solid var(--ink);
   font-size: clamp(140px, 36vw, 300px);
   line-height: 1;
   font-variant-ligatures: common-ligatures;
