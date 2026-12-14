@@ -176,7 +176,7 @@ var PROJECTS = [
         { "label": "Uppercase", "text": "ABCDEFGHIJKLMNOPQRSTUVWXYZ" },
         { "label": "Lowercase", "text": "abcdefghijklmnopqrstuvwxyz" },
         { "label": "Numbers", "text": "0123456789" },
-        { "label": "Accented letters", "text": "ÀÁÂÃÄÅÇÈÉÊËÌÍÎÏÑÒÓÔÕÖØÙÚÛÜÝàáâãäåçèéêëìíîïñòóôõöøùúûüýÿŸ" },
+        { "label": "Accented letters", "text": "ÁÇÉÍÑÓÚÜáçéíñóúü" },
         { "label": "Punctuation & symbols", "text": "!\"#$%&'()*+,-./:;<=>?@[\\]^_{|}~£–—‘’“”•′€" },
         { "label": "Ligatures", "items": ["TX", "TZ", "TS", "TT", "LL", "RR", "DD", "tx", "tz", "tt", "ll", "dd", "fi", "fl"] }
       ],
