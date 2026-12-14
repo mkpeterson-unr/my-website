@@ -175,8 +175,10 @@ var PROJECTS = [
       "sets": [
         { "label": "Uppercase", "text": "ABCDEFGHIJKLMNOPQRSTUVWXYZ" },
         { "label": "Lowercase", "text": "abcdefghijklmnopqrstuvwxyz" },
-        { "label": "Numbers & punctuation", "text": "0123456789 !?&@#$%*(){}" },
-        { "label": "Accents", "text": "ÀÁÂÄÅÇÈÉÊËÍÎÑÓÔÖØÚÜáçéíñóöúü€£" }
+        { "label": "Numbers", "text": "0123456789" },
+        { "label": "Accented letters", "text": "ÀÁÂÃÄÅÇÈÉÊËÌÍÎÏÑÒÓÔÕÖØÙÚÛÜÝàáâãäåçèéêëìíîïñòóôõöøùúûüýÿŸ" },
+        { "label": "Punctuation & symbols", "text": "!\"#$%&'()*+,-./:;<=>?@[\\]^_{|}~£–—‘’“”•′€" },
+        { "label": "Ligatures", "items": ["TX", "TZ", "TS", "TT", "LL", "RR", "DD", "tx", "tz", "tt", "ll", "dd", "fi", "fl"] }
       ],
       "sizes": [72, 48, 32, 20],
       "sample": "Aspen trees in the mountains",
@@ -230,7 +232,9 @@ var PROJECTS = [
     s.sets.forEach(function (set) {
       var div = el('div');
       div.appendChild(el('p', 'specimen__label', set.label));
-      div.appendChild(el('p', 'specimen__set ' + s.font, set.text));
+      var grid = el('div', 'specimen__grid ' + s.font);
+      (set.items || Array.from(set.text)).forEach(function (ch) { grid.appendChild(el('span', 'specimen__cell', ch)); });
+      div.appendChild(grid);
       wrap.appendChild(div);
     });
     var sizes = el('div');

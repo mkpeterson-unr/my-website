@@ -413,12 +413,25 @@ body:has(dialog[open]) { overflow: hidden; }
   text-transform: uppercase;
   color: var(--muted);
 }
-.specimen__set {
-  margin: 0;
-  font-size: clamp(30px, 3.6vw, 48px);
-  line-height: 1.2;
-  overflow-wrap: anywhere;
+.specimen__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(clamp(52px, 6.5vw, 76px), 1fr));
+  border-top: 2px solid var(--ink);
+  border-left: 2px solid var(--ink);
 }
+.specimen__cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  border-right: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  font-size: clamp(26px, 3.2vw, 40px);
+  line-height: 1;
+  font-variant-ligatures: common-ligatures;
+  transition: background-color .15s;
+}
+.specimen__cell:hover { background: var(--accent-soft); }
 .specimen__sizes { display: flex; flex-direction: column; gap: 6px; }
 .specimen__sizes p { margin: 0; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .specimen__tester {
