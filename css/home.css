@@ -403,7 +403,7 @@ body:has(dialog[open]) { overflow: hidden; }
   align-items: center;
   gap: clamp(20px, 3vw, 48px);
   padding: clamp(20px, 3vw, 40px);
-  background: var(--accent-soft);
+  background: var(--slot);
   border: 2px solid var(--ink);
 }
 .specimen__aa { font-size: clamp(110px, 16vw, 220px); line-height: 0.9; }
