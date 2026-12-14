@@ -231,17 +231,32 @@ var PROJECTS = [
     back.addEventListener('click', function () { card.close(); });
     var big = el('div', 'glyph-card__char ' + s.font); big.id = id + '-glyph';
     var cap = el('p', 'glyph-card__label');
-    card.appendChild(back); card.appendChild(big); card.appendChild(cap);
+    var nav = el('div', 'glyph-card__nav');
+    var prev = el('button', 'carousel__arrow', '←'); prev.type = 'button'; prev.setAttribute('aria-label', 'Previous character');
+    var next = el('button', 'carousel__arrow', '→'); next.type = 'button'; next.setAttribute('aria-label', 'Next character');
+    var count = el('span', 'glyph-card__count'); count.setAttribute('aria-live', 'polite');
+    nav.appendChild(prev); nav.appendChild(count); nav.appendChild(next);
+    card.appendChild(back); card.appendChild(big); card.appendChild(cap); card.appendChild(nav);
+    var all = [], current = 0;   /* every character in grid order: arrows step through them and wrap around */
+    function step(d) { openGlyph((current + d + all.length) % all.length); }
+    prev.addEventListener('click', function () { step(-1); });
+    next.addEventListener('click', function () { step(1); });
+    card.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+    });
     card.addEventListener('click', function (e) { if (e.target === card) card.close(); });
     wrap.appendChild(card);
-    function openGlyph(ch, label) {
+    function openGlyph(i) {
+      current = i;
+      var ch = all[i].ch, label = all[i].label;
       big.textContent = ch;
+      count.textContent = (i + 1) + ' / ' + all.length;
       var chars = Array.from(ch);
       cap.textContent = chars.length > 1
         ? label + ' · ' + chars.join(' + ')
         : label + ' · U+' + ch.codePointAt(0).toString(16).toUpperCase().padStart(4, '0');
-      card.showModal();
-      back.focus();
+      if (!card.open) { card.showModal(); back.focus(); }
     }
 
     var hero = el('div', 'specimen__hero');
@@ -256,7 +271,8 @@ var PROJECTS = [
       (set.items || Array.from(set.text)).forEach(function (ch) {
         var cell = el('button', 'specimen__cell', ch); cell.type = 'button';
         cell.setAttribute('aria-label', set.label + ': ' + ch + ', view larger');
-        cell.addEventListener('click', function () { openGlyph(ch, set.label); });
+        var i = all.push({ ch: ch, label: set.label }) - 1;
+        cell.addEventListener('click', function () { openGlyph(i); });
         grid.appendChild(cell);
       });
       div.appendChild(grid);

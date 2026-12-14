@@ -464,7 +464,7 @@ body:has(dialog[open]) { overflow: hidden; }
   background: var(--paper);
   color: var(--ink);
 }
-.glyph-card[open] { display: flex; flex-direction: column; gap: 18px; }
+.glyph-card[open] { display: flex; flex-direction: column; gap: 18px; overflow-y: auto; }
 .glyph-card::backdrop { background: rgba(0, 0, 0, .55); }
 .glyph-card__back { border: 0; font-family: inherit; cursor: pointer; }
 .glyph-card__back:focus { outline: none; }
@@ -474,7 +474,7 @@ body:has(dialog[open]) { overflow: hidden; }
   align-items: center;
   justify-content: center;
   aspect-ratio: 1;
-  max-height: 60vh;
+  max-height: 50vh;
   background: var(--slot);
   border: 2px solid var(--ink);
   font-size: clamp(140px, 36vw, 300px);
@@ -489,6 +489,15 @@ body:has(dialog[open]) { overflow: hidden; }
   text-transform: uppercase;
   color: var(--muted);
 }
+.glyph-card__nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 16px;
+  border-top: 2px solid var(--ink);
+}
+.glyph-card__count { font-size: 14px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: no-preference) {
   .glyph-card[open] { animation: glyph-pop .2s ease-out; }
   @keyframes glyph-pop { from { transform: scale(.85); opacity: 0; } }
