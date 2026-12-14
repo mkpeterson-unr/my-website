@@ -171,7 +171,7 @@ var PROJECTS = [
     ],
     "specimen": {
       "font": "aspen",
-      "pangram": "Sphinx of black quartz, judge my vow.",
+      "pangram": "The quick brown fox jumps over the lazy dog.",
       "sets": [
         { "label": "Uppercase", "text": "ABCDEFGHIJKLMNOPQRSTUVWXYZ" },
         { "label": "Lowercase", "text": "abcdefghijklmnopqrstuvwxyz" },
