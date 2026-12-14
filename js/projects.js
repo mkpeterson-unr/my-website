@@ -224,6 +224,26 @@ var PROJECTS = [
   /* A live type specimen, set in the project's own font (see .specimen in home.css). */
   function buildSpecimen(s, id) {
     var wrap = el('div', 'specimen');
+    /* Clicking a character opens it large on its own card; Back, Esc or clicking outside closes it. */
+    var card = el('dialog', 'glyph-card'); card.setAttribute('aria-labelledby', id + '-glyph');
+    var back = el('button', 'btn glyph-card__back'); back.type = 'button';
+    back.innerHTML = '<span aria-hidden="true">←</span> back';
+    back.addEventListener('click', function () { card.close(); });
+    var big = el('div', 'glyph-card__char ' + s.font); big.id = id + '-glyph';
+    var cap = el('p', 'glyph-card__label');
+    card.appendChild(back); card.appendChild(big); card.appendChild(cap);
+    card.addEventListener('click', function (e) { if (e.target === card) card.close(); });
+    wrap.appendChild(card);
+    function openGlyph(ch, label) {
+      big.textContent = ch;
+      var chars = Array.from(ch);
+      cap.textContent = chars.length > 1
+        ? label + ' · ' + chars.join(' + ')
+        : label + ' · U+' + ch.codePointAt(0).toString(16).toUpperCase().padStart(4, '0');
+      card.showModal();
+      back.focus();
+    }
+
     var hero = el('div', 'specimen__hero');
     var aa = el('span', 'specimen__aa ' + s.font, 'Aa'); aa.setAttribute('aria-hidden', 'true');
     hero.appendChild(aa);
@@ -233,7 +253,12 @@ var PROJECTS = [
       var div = el('div');
       div.appendChild(el('p', 'specimen__label', set.label));
       var grid = el('div', 'specimen__grid ' + s.font);
-      (set.items || Array.from(set.text)).forEach(function (ch) { grid.appendChild(el('span', 'specimen__cell', ch)); });
+      (set.items || Array.from(set.text)).forEach(function (ch) {
+        var cell = el('button', 'specimen__cell', ch); cell.type = 'button';
+        cell.setAttribute('aria-label', set.label + ': ' + ch + ', view larger');
+        cell.addEventListener('click', function () { openGlyph(ch, set.label); });
+        grid.appendChild(cell);
+      });
       div.appendChild(grid);
       wrap.appendChild(div);
     });

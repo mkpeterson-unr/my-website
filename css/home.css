@@ -424,6 +424,11 @@ body:has(dialog[open]) { overflow: hidden; }
 }
 .specimen__cell {
   display: flex;
+  padding: 0;
+  border: 0;
+  color: var(--ink);
+  font-family: inherit;
+  cursor: pointer;
   align-items: center;
   justify-content: center;
   aspect-ratio: 1;
@@ -437,7 +442,9 @@ body:has(dialog[open]) { overflow: hidden; }
   transition: transform .18s ease, box-shadow .18s ease;
 }
 /* Hovered character lifts out of the grid as a card, like the project cards. */
-.specimen__cell:hover {
+.specimen__cell:focus { outline: none; }
+.specimen__cell:hover,
+.specimen__cell:focus-visible {
   z-index: 2;
   transform: translate(-4px, -4px) scale(1.6);
   outline: 2px solid var(--ink);
@@ -446,6 +453,47 @@ body:has(dialog[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .specimen__cell { transition: none; }
 }
+.specimen__cell:focus-visible { outline: 3px solid var(--accent); }
+
+/* Large character card, opened by clicking a grid box */
+.glyph-card {
+  width: min(560px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  padding: clamp(18px, 3vw, 32px);
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+}
+.glyph-card[open] { display: flex; flex-direction: column; gap: 18px; }
+.glyph-card::backdrop { background: rgba(0, 0, 0, .55); }
+.glyph-card__back { border: 0; font-family: inherit; cursor: pointer; }
+.glyph-card__back:focus { outline: none; }
+.glyph-card__back:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.glyph-card__char {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  max-height: 60vh;
+  background: var(--slot);
+  border: 2px solid var(--ink);
+  font-size: clamp(140px, 36vw, 300px);
+  line-height: 1;
+  font-variant-ligatures: common-ligatures;
+}
+.glyph-card__label {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .glyph-card[open] { animation: glyph-pop .2s ease-out; }
+  @keyframes glyph-pop { from { transform: scale(.85); opacity: 0; } }
+}
+
 /* An enlarged edge character must not make the pop-up scroll sideways on narrow screens. */
 .viewer:has(.specimen) { overflow-x: hidden; }
 .specimen__sizes { display: flex; flex-direction: column; gap: 6px; }
