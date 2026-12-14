@@ -429,9 +429,22 @@ body:has(dialog[open]) { overflow: hidden; }
   font-size: clamp(26px, 3.2vw, 40px);
   line-height: 1;
   font-variant-ligatures: common-ligatures;
-  transition: background-color .15s;
+  position: relative;
+  background: var(--paper);
+  transition: transform .18s ease, box-shadow .18s ease;
 }
-.specimen__cell:hover { background: var(--accent-soft); }
+/* Hovered character lifts out of the grid as a card, like the project cards. */
+.specimen__cell:hover {
+  z-index: 2;
+  transform: translate(-4px, -4px) scale(1.6);
+  outline: 2px solid var(--ink);
+  box-shadow: 5px 5px 0 var(--accent-soft);
+}
+@media (prefers-reduced-motion: reduce) {
+  .specimen__cell { transition: none; }
+}
+/* An enlarged edge character must not make the pop-up scroll sideways on narrow screens. */
+.viewer:has(.specimen) { overflow-x: hidden; }
 .specimen__sizes { display: flex; flex-direction: column; gap: 6px; }
 .specimen__sizes p { margin: 0; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .specimen__tester {
