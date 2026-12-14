@@ -160,6 +160,28 @@ var PROJECTS = [
         "alt": "Fifteen sketched ligature ideas for the letters M and P."
       }
     ]
+  },
+  {
+    "id": "p-aspen",
+    "eyebrow": "Typeface · GRC 410 · Fall 2026",
+    "title": "ASPEN TYPEFACE",
+    "text": [
+      "In Typography III we were tasked with creating a typeface inspired by Basque culture. “Aspen” is the result of a semester’s worth of work created alongside groupmates Mckenna Cao and Paige Newman.",
+      "Drawing from the forms, rhythms, and visual traditions found in Basque arborglyphs and graphic culture, Aspen translates these influences into a distinctive typographic voice engineered for Euskara. Carved, organic details and expressive curves bring movement to its letterforms, while a carefully considered system of proportions and ligatures gives the alphabet cohesion and purpose. Aspen balances representation with readability, allowing the typeface to feel at home in both cultural expression and everyday use."
+    ],
+    "specimen": {
+      "font": "aspen",
+      "pangram": "Sphinx of black quartz, judge my vow.",
+      "sets": [
+        { "label": "Uppercase", "text": "ABCDEFGHIJKLMNOPQRSTUVWXYZ" },
+        { "label": "Lowercase", "text": "abcdefghijklmnopqrstuvwxyz" },
+        { "label": "Numbers & punctuation", "text": "0123456789 !?&@#$%*(){}" },
+        { "label": "Accents", "text": "ÀÁÂÄÅÇÈÉÊËÍÎÑÓÔÖØÚÜáçéíñóöúü€£" }
+      ],
+      "sizes": [72, 48, 32, 20],
+      "sample": "Aspen trees in the mountains",
+      "tester": "Type something here"
+    }
   }
 ];
 
@@ -175,20 +197,58 @@ var PROJECTS = [
     var head = el('div', 'viewer__head'), info = el('div');
     info.appendChild(el('p', 'eyebrow', p.eyebrow));
     var h = el('h3', 'display display--md', p.title); h.id = p.id + '-t'; info.appendChild(h);
-    info.appendChild(el('p', 'lede', p.text));
+    /* Short text sits in the pinned header; a list of paragraphs goes below it so the header stays small. */
+    var longText = Array.isArray(p.text);
+    if (!longText) info.appendChild(el('p', 'lede', p.text));
     var close = el('button', 'viewer__close', '×'); close.type = 'button'; close.setAttribute('aria-label', 'Close');
     close.addEventListener('click', function () { d.close(); });
     head.appendChild(info); head.appendChild(close); d.appendChild(head);
+    if (longText) {
+      var body = el('div', 'viewer__text');
+      p.text.forEach(function (t) { body.appendChild(el('p', 'lede', t)); });
+      d.appendChild(body);
+    }
+    if (p.specimen) d.appendChild(buildSpecimen(p.specimen, p.id));
     var imgs = el('div', 'viewer__imgs');
-    p.images.forEach(function (im) {
+    (p.images || []).forEach(function (im) {
       var i = el('img'); i.src = im.src; i.alt = im.alt; i.loading = 'lazy'; i.width = 1836; i.height = 1188;
       imgs.appendChild(i);
     });
-    d.appendChild(imgs);
+    if (imgs.children.length) d.appendChild(imgs);
     d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
     document.body.appendChild(d);
     return d;
   }
+  /* A live type specimen, set in the project's own font (see .specimen in home.css). */
+  function buildSpecimen(s, id) {
+    var wrap = el('div', 'specimen');
+    var hero = el('div', 'specimen__hero');
+    var aa = el('span', 'specimen__aa ' + s.font, 'Aa'); aa.setAttribute('aria-hidden', 'true');
+    hero.appendChild(aa);
+    hero.appendChild(el('p', 'specimen__pangram ' + s.font, s.pangram));
+    wrap.appendChild(hero);
+    s.sets.forEach(function (set) {
+      var div = el('div');
+      div.appendChild(el('p', 'specimen__label', set.label));
+      div.appendChild(el('p', 'specimen__set ' + s.font, set.text));
+      wrap.appendChild(div);
+    });
+    var sizes = el('div');
+    sizes.appendChild(el('p', 'specimen__label', 'Sizes'));
+    var list = el('div', 'specimen__sizes');
+    s.sizes.forEach(function (px) {
+      var line = el('p', s.font, s.sample); line.style.fontSize = px + 'px';
+      list.appendChild(line);
+    });
+    sizes.appendChild(list); wrap.appendChild(sizes);
+    var test = el('div');
+    var lab = el('label', 'specimen__label', 'Try it'); lab.htmlFor = id + '-try';
+    var box = el('textarea', 'specimen__tester ' + s.font);
+    box.id = id + '-try'; box.rows = 2; box.value = s.tester; box.spellcheck = false;
+    test.appendChild(lab); test.appendChild(box); wrap.appendChild(test);
+    return wrap;
+  }
+
   var byId = {}; PROJECTS.forEach(function (p) { byId[p.id] = p; });
   document.querySelectorAll('[data-open]').forEach(function (btn) {
     btn.addEventListener('click', function () {

@@ -359,7 +359,85 @@ main, .site-header, .footer__top, .footer__bottom {
   padding: clamp(20px, 3vw, 40px);
 }
 .viewer__imgs img { width: 100%; border: 1px solid #e3e3e3; }
+.viewer__text { display: flex; flex-direction: column; gap: 14px; max-width: 760px; padding: clamp(20px, 3vw, 40px) clamp(20px, 3vw, 40px) 0; }
+.viewer__text p { margin: 0; }
 body:has(dialog[open]) { overflow: hidden; }
+
+/* ---------- Aspen typeface (my own font, shown as a project) ----------
+   Only the Aspen card and its specimen use this font; the rest of the site is unchanged. */
+@font-face {
+  font-family: "Aspen";
+  src: url("../assets/fonts/aspen.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+.aspen { font-family: "Aspen", Georgia, serif; }
+
+/* Card thumbnail: type instead of a photo */
+.gallery__img--type {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.18em;
+  background: var(--accent-soft);
+  color: var(--ink);
+  font-size: clamp(56px, 6.5vw, 96px);
+  line-height: 1;
+}
+.gallery__img--type small { font-size: 0.32em; color: var(--accent); }
+
+/* Specimen inside the pop-up */
+.specimen {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(28px, 3vw, 44px);
+  padding: clamp(20px, 3vw, 40px);
+}
+.specimen__hero {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: clamp(20px, 3vw, 48px);
+  padding: clamp(20px, 3vw, 40px);
+  background: var(--accent-soft);
+  border: 2px solid var(--ink);
+}
+.specimen__aa { font-size: clamp(110px, 16vw, 220px); line-height: 0.9; }
+.specimen__pangram { margin: 0; font-size: clamp(26px, 3.2vw, 44px); line-height: 1.15; }
+.specimen__label {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.specimen__set {
+  margin: 0;
+  font-size: clamp(30px, 3.6vw, 48px);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.specimen__sizes { display: flex; flex-direction: column; gap: 6px; }
+.specimen__sizes p { margin: 0; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.specimen__tester {
+  display: block;
+  width: 100%;
+  min-height: 1.6em;
+  padding: 14px 18px;
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: clamp(32px, 4.4vw, 60px);
+  line-height: 1.15;
+  resize: vertical;
+}
+.specimen__tester:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+@media (max-width: 760px) {
+  .specimen__hero { grid-template-columns: 1fr; }
+}
 
 /* ---------- About page ---------- */
 .about--flip { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); }
